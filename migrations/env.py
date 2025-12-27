@@ -2,15 +2,18 @@ import asyncio
 from logging.config import fileConfig
 
 from alembic import context
+from app.database import DATABASE_URL
+from app.models import Base, ShortUrl
 from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
-from app.models import Base, ShortUrl
-
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
+
+# Use DATABASE_URL from app.database (reads from env var with fallback)
+config.set_main_option("sqlalchemy.url", DATABASE_URL)
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.

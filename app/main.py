@@ -3,7 +3,8 @@ from typing import Annotated
 from fastapi import Depends, FastAPI, HTTPException
 from sqlalchemy import select
 
-from app.models import DbSession, ShortUrl
+from app.database import DbSession
+from app.models import ShortUrl
 
 from .schemas import CreateUpdateShortUrl, RetrieveShortUrl, RetrieveShortUrlStatistics
 
