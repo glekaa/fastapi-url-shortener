@@ -33,6 +33,22 @@ async def retrieve_short_url(short_code: str, db: DbSession) -> RetrieveShortUrl
     return url_obj
 
 
+@app.put("/shorten/{short_code}")
+async def update_short_url(
+    short_code: str, url_payload: CreateUpdateShortUrl, db: DbSession
+) -> RetrieveShortUrl:
+    query = select(ShortUrl).where(ShortUrl.short_code == short_code)
+    url_obj = await db.scalar(query)
+
+    if url_obj is None:
+        raise HTTPException(404, "URL not found")
+
+    url_obj.url = str(url_payload.url)
+    await db.commit()
+    await db.refresh(url_obj)
+    return url_obj
+
+
 @app.delete("/shorten/{short_code}", status_code=204)
 async def delete_short_url(short_code: str, db: DbSession):
     query = select(ShortUrl).where(ShortUrl.short_code == short_code)
